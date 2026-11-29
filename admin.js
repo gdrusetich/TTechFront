@@ -1,6 +1,37 @@
 const grilla = document.querySelector(".productos-destacados-grid");
 
 let productos = JSON.parse(localStorage.getItem("productos")) || [];
+//Productos de Carga Inicial al Local Storage (Se pueden eliminar).
+if (productos.length === 0) {
+    productos = [
+        {
+            nombre: "Teclado Ironman",
+            precio: 18899,
+            imagen: "img/productos/teclado-ironman.jfif",
+            categoria: "teclados"
+        },
+        {
+            nombre: "Teclado Capitán America",
+            precio: 18899,
+            imagen: "img/productos/teclado-america.jfif",
+            categoria: "teclados"
+        },
+        {
+            nombre: "Mouse America",
+            precio: 18999,
+            imagen: "img/productos/mouse-america.jfif",
+            categoria: "mouse"
+        },
+        {
+            nombre: "Auriculares Spiderman",
+            precio: 18999,
+            imagen: "img/productos/auricular-araña.jfif",
+            categoria: "auriculares"
+        }
+    ];
+
+    localStorage.setItem("productos", JSON.stringify(productos));
+}
 
 function guardarProducto(){
     localStorage.setItem("productos", JSON.stringify(productos));
@@ -25,6 +56,7 @@ function crearProducto(nombre, precio, rutaImagen, categoria) {
 
     const botonAgregarAlCarrito = document.createElement("button");
     botonAgregarAlCarrito.textContent = "Agregar al carrito";
+    botonAgregarAlCarrito.classList.add("boton", "boton-agregar");
     botonAgregarAlCarrito.addEventListener("click", function() {
         agregarAlCarrito({
             nombre: nombre,
@@ -34,7 +66,7 @@ function crearProducto(nombre, precio, rutaImagen, categoria) {
 
     const botonEliminarProducto = document.createElement("button");
     botonEliminarProducto.textContent = "Eliminar Producto";
-
+    botonEliminarProducto.classList.add("boton", "boton-borrar");
     botonEliminarProducto.addEventListener("click", function () {
         eliminarProducto(nombre, precio, tarjetaProducto);
     });

@@ -177,7 +177,7 @@ function crearProducto(nombre, precio, rutaImagen) {
     grilla.appendChild(tarjetaProducto);
 }
 
-document.getElementById("btn-crear-producto").addEventListener("click", function() {
+document.getElementById("boton-crear-producto").addEventListener("click", function() {
     const nombre = document.getElementById("input-nombre").value;
     const precio = document.getElementById("input-precio").value;
     const imagen = document.getElementById("input-imagen").value;

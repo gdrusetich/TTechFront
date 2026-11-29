@@ -69,46 +69,13 @@
 
         <section class="productos-destacados">
 
-            <section class="producto-form">
-                <h2>Agregar Producto</h2>
-                <form id="form-crear-producto">
-                    <div>
-                        <label for="input-nombre">Producto</label>
-                        <input type="text" id="input-nombre" required>
-                    </div>
-                    <div>
-                        <label for="input-precio">Precio</label>
-                        <input type="number" id="input-precio" required>
-                    </div>
-                    <div>
-                        <label for="input-imagen">Elegir imágen</label>
-                        <select id="input-imagen">
-                            <option value="">Sin imagen</option>
-                            <option value="img/productos/teclado-america.jfif">Teclado America</option>
-                            <option value="img/productos/teclado-ironman.jfif">Teclado Ironman</option>
-                            <option value="img/productos/mouse-america.jfif">Mouse America</option>
-                            <option value="img/productos/mouse2.jfif">Mouse 2</option>
-                            <option value="img/productos/auricular-araña.jfif">Auricular Spiderman</option>
-                            <option value="img/productos/auricularavengers.jfif">Auriculares Avengers</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="input-categoria">Categoría</label>
-                        <select id="input-categoria" required>
-                            <option value="">Elegí una categoría</option>
-                            <option value="teclados">Teclados</option>
-                            <option value="mouse">Mouse</option>
-                            <option value="auriculares">Auriculares</option>
-                        </select>
-                    </div>
-                    <button type="submit" id="btn-crear-producto">Crear</button>
-                </form>
-            </section>
-
             <h1 class="productos-destacados-titulo"> Colección Avengers</h1>
             <div class="productos-destacados-grid">
-<!--
+
+<!--            NO DEJAMOS ESTOS PRODUCTOS FIJOS,
+            LOS PRECARGAMOS EN LOCAL STORAGE PARA QUE APAREZCAN INICIALMENTE
+            Y SE PUEDAN BORRAR
+
                 <div class="producto">
                     <img src="img/combo avengers.jfif" class="producto-destacado-img">
                     <div class="producto-destacado-titulo"> Combo Teclado Mouse</div>
@@ -141,16 +108,54 @@
                 </div>
                 -->
             </div>
-
         </section>
 
-        <button id="boton-agregar-producto"></button>
         <div id="carrito">
             <h2>Carrito de Compras</h2>
             <button id="vaciar-carrito">Vaciar Carrito</button>
             <p id="cantidad-productos-carrito">Cantidad de Productos: </p>
             <p id="precio-total-carrito">Total: </p>
         </div>
+
+        <section class="producto-formulario">
+            <h2>Agregar Producto</h2>
+            <form   id="form-crear-producto">
+                <div>
+                    <label class="label-formulario" for="input-nombre">Producto</label>
+                    <input class="input-formulario" type="text" id="input-nombre" required>
+                </div>
+                <div>
+                    <label class="label-formulario" for="input-precio">Precio</label>
+                    <input class="input-formulario" type="number" id="input-precio" required>
+                </div>
+                <div>
+                    <label class="label-formulario" for="input-imagen">Elegir imágen</label>
+                    <select class="input-formulario" id="input-imagen">
+                        <option value="">Sin imagen</option>
+                        <option value="img/productos/teclado-america.jfif">Teclado América</option>
+                        <option value="img/productos/teclado-ironman.jfif">Teclado Ironman</option>
+                        <option value="img/productos/mouse-america.jfif">Mouse America</option>
+                        <option value="img/productos/auricular-araña.jfif">Auricular Spiderman</option>
+                        <option value="img/productos/teclado-mecanico-rgb-switch.webp">Teclado Mécanico RGB Switch</option>
+                        <option value="img/productos/teclado-ajedrez.jfif">Teclado Ajedrez</option>
+                        <option value="img/productos/teclado-flowers.jfif">Teclado Floreado</option>
+                        <option value="img/productos/mousepad-america.jfif">Mouse Pad América</option>
+                        <option value="img/productos/teclado-digital.jfif">Teclado Digital</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="label-formulario" for="input-categoria">Categoría</label>
+                    <select class="input-formulario" id="input-categoria" required>
+                        <option value="">Elegí una categoría</option>
+                        <option value="teclados">Teclados</option>
+                        <option value="mouse">Mouse</option>
+                        <option value="auriculares">Auriculares</option>
+                    </select>
+                </div>
+                <button type="submit" class="boton boton-crear" id ="boton-crear-producto">Crear</button>
+            </form>
+        </section>
 
         <video class ="video" controls poster="preview.jpg">
             <source src="video.mp4" type="video/mp4">
